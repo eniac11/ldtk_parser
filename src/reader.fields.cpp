@@ -14,14 +14,29 @@
 // You should have received a copy of the GNU Lesser General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-#include "ldtk_parser/defs/field_def.h"
-#include "ldtk_parser/field.h"
 
-#include "ldtk_parser/reader.h"
-#include "ldtk_parser/project.h"
-#include "parse_types.h"
 
-#include <json/json.h>
+#include "ldtk_parser/defs/enum_def.h"     // for EnumInstance, EnumValue
+#include "ldtk_parser/defs/field_def.h"    // for IFieldDef, FieldDef, EnumF...
+#include "ldtk_parser/field.h"             // for IFieldInstance, FieldInstance
+#include "ldtk_parser/project.h"           // for Project
+#include "ldtk_parser/reader.h"            // for ReaderOptions
+#include "ldtk_parser/types.h"             // for MinMax, TileRect, EntityRef
+#include "parse_types.h"                   // for parse_allow_refs, parse_fi...
+
+#include <json/value.h>                    // for Value
+
+#include <uuid.h>                          // for uuid, uuid_string_to_uuid
+
+#include <beman/indirect/polymorphic.hpp>  // for polymorphic
+
+#include <cstddef>                         // for size_t
+#include <cstdint>                         // for uint32_t, int32_t
+#include <format>                          // for format
+#include <optional>                        // for optional, nullopt, nullopt_t
+#include <print>                           // for println
+#include <string>                          // for basic_string, string, stoull
+#include <type_traits>                     // for is_same_v
 
 using namespace ldtk;
 

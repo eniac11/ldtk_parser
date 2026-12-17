@@ -15,17 +15,16 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
-#include <ldtk_parser/layer.h>
+#include <ldtk_parser/layer.h> // for LayerInstance
 
-#include <cstdint>
-#include <unordered_map>
-#include <string>
+#include <uuid.h>              // for uuid
 
-#include <uuid.h>
+#include <cstdint>             // for int32_t, uint32_t
+#include <unordered_map>       // for unordered_map
+#include <string>              // for string
+
 
 namespace ldtk {
-    struct Project;
-    struct World;
 
     struct Level {
         friend struct Project;

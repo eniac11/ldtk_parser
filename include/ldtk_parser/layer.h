@@ -17,22 +17,24 @@
 #pragma once
 
 
-#include <ldtk_parser/entity.h>
-#include <ldtk_parser/tile.h>
+#include <ldtk_parser/entity.h> // for EntityInstance
+#include <ldtk_parser/tile.h>   // for Tile
 
+#include <uuid.h>               // for uuid
 
-#include <glm/vec2.hpp>
+#include <glm/vec2.hpp>         // for ivec2
 
-#include <unordered_map>
-#include <string>
-#include <optional>
-#include <functional>
-
-#include <uuid.h>
+#include <cstdint>              // for uint32_t
+#include <unordered_map>        // for unordered_map
+#include <string>               // for string
+#include <optional>             // for optional
+#include <functional>           // for reference_wrapper
+#include <map>                  // for map
+#include <vector>               // for vector
 
 namespace ldtk {
-    struct Project;
     struct Level;
+    enum struct LayerType;
     struct LayerDef;
     struct Tileset;
 

@@ -16,9 +16,10 @@
 
 #include "ldtk_parser/world.h"
 
-#include "ldtk_parser/level.h"
+#include "ldtk_parser/level.h" // for Level
 
-#include "parse_types.h"
+#include <uuid.h>              // for uuid
+
 
 namespace ldtk {
     Level const& World::get_level(uuid const& l_iid) const {

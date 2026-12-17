@@ -16,10 +16,3 @@
 
 #include "ldtk_parser/defs/entity_def.h"
 
-#include "ldtk_parser/project.h"
-#include "ldtk_parser/types.h"
-#include "../parse_types.h"
-
-
-#include <format>
-

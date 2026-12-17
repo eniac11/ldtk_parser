@@ -15,11 +15,12 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
-#include <cstdint>
-#include <string>
-#include <vector>
-#include <ldtk_parser/types.h>
-#include <map>
+#include <ldtk_parser/types.h>  // for TileRect
+
+#include <string>               // for string
+#include <cstdint>              // for uint32_t
+#include <map>                  // for map
+#include <compare>              // for strong_ordering
 
 namespace ldtk {
     struct Tileset;

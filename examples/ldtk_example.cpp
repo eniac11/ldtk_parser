@@ -12,18 +12,19 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include <uuid.h> // for uuid, operator""_uuid
+#include <ldtk_parser/project.h> // for Project
+#include <ldtk_parser/world.h> // for World
+#include <ldtk_parser/reader.h> // for parse_project_json
+
+#include <json/json.h>
+
 #include <fstream>
 #include <print>
 #include <cstdlib>
 #include <iostream>
+#include <string>
 
-// #include <uuid.h>
-#include <glm/vec2.hpp>
-#include <glm/vec4.hpp>
-#include <exception>
-#include <ldtk_parser/reader.h>
-
-#include <json/json.h>
 using namespace engine::uuid_literals;
 
 

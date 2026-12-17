@@ -15,14 +15,41 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #include "ldtk_parser/reader.h"
-#include "ldtk_parser/project.h"
+
+#include "ldtk_parser/project.h"          // for Project
+#include "ldtk_parser/layer.h"            // for LayerInstance
+#include "ldtk_parser/level.h"            // for Level
+#include "ldtk_parser/defs/entity_def.h"  // for EntityDef
+#include "ldtk_parser/defs/layer_def.h"   // for LayerDef
+#include "ldtk_parser/entity.h"           // for EntityInstance
+#include "ldtk_parser/world.h"            // for World
+#include "ldtk_parser/defs/enum_def.h"    // for EnumDef, EnumValue
+
+#include "ldtk_parser/types.h"            // for ldtk_decode_exception
+
+#include <uuid.h>                         // for uuid, uuid_string_to...
 
 #include <json/json.h>
-#include <ldtk_parser/defs/enum_def.h>
 
 #include "parse_types.h"
 
+#include <beman/indirect/polymorphic.hpp> // for polymorphic
+
+#include <cassert>                        // for assert
+#include <cstdint>                        // for uint32_t, int32_t
+#include <format>                         // for format
+#include <functional>                     // for reference_wrapper
+#include <optional>                       // for optional, nullopt, nullopt_t
+#include <print>                          // for println
+#include <ranges>                         // for views::values
+#include <string>                         // for string
+#include <utility>                        // for move
+#include <map>                            // for map
+
+
 namespace ldtk {
+    struct Tileset;
+
     TileRect parse_tile_rect(Json::Value const& json, ReaderOptions const& options) {
         uint32_t tileset_uid = json["tilesetUid"].asUInt();
         int const x = json["x"].asInt();

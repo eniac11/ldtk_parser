@@ -16,10 +16,6 @@
 
 #include "ldtk_parser/defs/layer_def.h"
 
-#include <ldtk_parser/types.h>
-#include "../parse_types.h"
-
-#include <ldtk_parser/project.h>
 
 
 

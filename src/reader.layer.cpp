@@ -14,9 +14,15 @@
 // You should have received a copy of the GNU Lesser General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-#include "ldtk_parser/tile.h"
-#include <json/json.h>
-#include <vector>
+#include "ldtk_parser/tile.h"        // for Tile
+
+#include <glm/vec2.hpp>              // for ivec2
+
+#include <json/value.h>              // for Value
+
+#include <cstdint>                   // for uint32_t, uint8_t
+#include <optional>                  // for optional, nullopt, nullopt_t
+#include <vector>                    // for vector
 
 using namespace ldtk;
 

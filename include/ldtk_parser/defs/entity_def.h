@@ -15,20 +15,23 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
-#include <ldtk_parser/types.h>
-#include <ldtk_parser/defs/field_def.h>
+#include <ldtk_parser/defs/field_def.h>    // for getFieldType, IFieldDef
+#include <ldtk_parser/types.h>             // for TileRect
 
+#include <beman/indirect/polymorphic.hpp>  // for polymorphic
 
-#include <glm/vec2.hpp>
+#include <glm/vec2.hpp>                    // for ivec2
 
-
-#include <cstdint>
-#include <optional>
-#include <map>
-#include <beman/indirect/polymorphic.hpp>
+#include <cassert>                         // for assert
+#include <cstdint>                         // for uint32_t
+#include <format>                          // for format
+#include <map>                             // for map, operator==
+#include <optional>                        // for optional
+#include <stdexcept>                       // for out_of_range
+#include <string>                          // for basic_string, string
+#include <utility>                         // for pair
 
 namespace ldtk {
-    struct Project;
 
     struct EntityDef {
         friend struct Project;

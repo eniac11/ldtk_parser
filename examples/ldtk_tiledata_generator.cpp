@@ -12,17 +12,43 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include <fstream>
-#include <ldtk_parser/reader.h>
-#include <print>
-#include <iostream>
-#include <array>
-#include <unordered_map>
-#include <json/json.h>
+#include <ldtk_parser/level.h>             // for Level
+#include <ldtk_parser/project.h>           // for Project
+#include <ldtk_parser/reader.h>            // for parse_project_json
+#include <ldtk_parser/world.h>             // for World
+#include <ldtk_parser/defs/entity_def.h>   // for EntityDef
+#include <ldtk_parser/defs/field_def.h>    // for IFieldDef
+#include <ldtk_parser/entity.h>            // for EntityInstance
+#include <ldtk_parser/layer.h>             // for LayerInstance
+#include <ldtk_parser/tile.h>              // for Tile
+#include <ldtk_parser/types.h>             // for LayerType
 
-#include <ranges>
-#include <bitset>
-#include <uuid.h>
+#include <uuid.h>                          // for uuid, hash
+
+#include <glm/vec2.hpp>                    // for ivec2
+
+#include <beman/indirect/polymorphic.hpp>  // for polymorphic
+
+#include <json/config.h>                   // for String
+#include <json/reader.h>                   // for CharReaderBuilder, parseFr...
+#include <json/value.h>                    // for Value
+
+#include <stdint.h>                        // for uint32_t
+#include <array>                           // for array
+#include <bitset>                          // for bitset
+#include <cstdlib>                         // for size_t, EXIT_FAILURE
+#include <fstream>                         // for char_traits, fstream
+#include <iomanip>                         // for operator<<, quoted
+#include <iostream>                        // for cout
+#include <map>                             // for map
+#include <print>                           // for println
+#include <ranges>                          // for find_if
+#include <string>                          // for basic_string
+#include <tuple>                           // for tuple, get
+#include <unordered_map>                   // for unordered_map
+#include <utility>                         // for get, make_pair
+#include <variant>                         // for tuple
+#include <vector>                          // for vector
 
 
 

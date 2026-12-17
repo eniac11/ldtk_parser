@@ -16,21 +16,17 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
-#include <ldtk_parser/level.h>
+#include <ldtk_parser/level.h> // for Level
 
-#include <ldtk_parser/types.h>
+#include <uuid.h>              // for uuid
 
-#include <uuid.h>
+#include <glm/vec2.hpp>        // for ivec2
 
-#include <glm/vec2.hpp>
-
-
-#include <unordered_map>
-#include <memory>
+#include <unordered_map>       // for unordered_map
+#include <string>              // for string
 
 namespace ldtk {
-    struct Project;
-    struct Level;
+    enum struct WorldLayout;
 
     struct World {
         friend struct Project;

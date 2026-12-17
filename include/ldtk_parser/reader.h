@@ -16,10 +16,10 @@
 
 #pragma once
 
-#include <ldtk_parser/project.h>
 #include <json/forwards.h>
 
 namespace ldtk {
+    struct Project;
     struct ReaderOptions {
         bool resolve_pointers=true;
     };

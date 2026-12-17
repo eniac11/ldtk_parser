@@ -15,20 +15,22 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
-#include <ldtk_parser/types.h>
-#include <ldtk_parser/field.h>
+#include <ldtk_parser/field.h>            // for IFieldInstance
+#include <ldtk_parser/types.h>            // for TileRect
 
-#include <glm/vec2.hpp>
+#include <uuid.h>                         // for uuid
 
+#include <glm/vec2.hpp>                   // for ivec2, vec2
 
-#include <beman/indirect/polymorphic.hpp>
-#include <string>
+#include <beman/indirect/polymorphic.hpp> // for polymorphic
 
-#include <uuid.h>
+#include <cstdint>                        // for uint32_t
+#include <vector>                         // for vector
+#include <string>                         // for string
+
 
 namespace ldtk {
     struct EntityDef;
-    struct Project;
 
     struct EntityInstance {
         uuid iid;

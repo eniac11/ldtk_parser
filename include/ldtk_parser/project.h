@@ -16,18 +16,20 @@
 
 #pragma once
 
-#include <ldtk_parser/world.h>
-#include <ldtk_parser/defs/entity_def.h>
-#include <ldtk_parser/defs/layer_def.h>
-#include <ldtk_parser/defs/enum_def.h>
+#include <ldtk_parser/world.h>           // for World
+#include <ldtk_parser/defs/entity_def.h> // for EntityDef
+#include <ldtk_parser/defs/layer_def.h>  // for LayerDef
+#include <ldtk_parser/defs/enum_def.h>   // for EnumDef, EnumValue
 
+#include <uuid.h>                        // for uuid
 
-#include <cstdint>
-#include <unordered_map>
-
-#include <uuid.h>
+#include <cstdint>                       // for uint32_t
+#include <unordered_map>                 // for unordered_map
+#include <string>                        // for string
 
 namespace ldtk {
+    struct EntityInstance;
+    struct EntityRef;
     struct Project {
         uuid iid;
         std::unordered_map<uuid, World> worlds;

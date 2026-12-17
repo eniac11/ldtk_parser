@@ -15,14 +15,20 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
-#include "types.h"
-#include <optional>
-#include <uuid.h>
-#include <beman/indirect/indirect.hpp>
-#include <beman/indirect/polymorphic.hpp>
-#include <glm/vec2.hpp>
 
-#include "defs/enum_def.h"
+#include <ldtk_parser/types.h>            // for TileRect, FieldType, EntityRef
+#include <ldtk_parser/defs/enum_def.h>    // for EnumInstance
+
+#include <uuid.h>                         // for uuid
+
+#include <glm/vec2.hpp>                   // for vec2
+
+#include <beman/indirect/polymorphic.hpp> // for polymorphic
+
+#include <optional>                       // for optional
+#include <string>                         // for string
+#include <cstdint>                        // for uint32_t
+
 
 namespace ldtk {
     struct EntityInstance;

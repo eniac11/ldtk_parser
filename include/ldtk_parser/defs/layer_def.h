@@ -16,14 +16,14 @@
 
 #pragma once
 
-#include <ldtk_parser/types.h>
+#include <glm/vec2.hpp>  // for ivec2, vec2
 
-#include <glm/vec2.hpp>
+#include <cstdint>       // for uint32_t
+#include <string>        // for basic_string, string
 
 
 namespace ldtk {
-    struct Project;
-
+    enum struct LayerType;
 
     struct LayerDef {
         LayerType type;

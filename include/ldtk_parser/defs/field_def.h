@@ -16,13 +16,14 @@
 
 #pragma once
 
-#include <optional>
-#include <ldtk_parser/types.h>
-#include <string>
-#include <glm/vec2.hpp>
-#include <variant>
+#include <ldtk_parser/defs/enum_def.h>  // for EnumInstance
+#include <ldtk_parser/types.h>          // for MinMax, FieldType, EntityRef
 
-#include "enum_def.h"
+#include <glm/vec2.hpp>                 // for vec2
+
+#include <cstdint>                      // for uint32_t
+#include <optional>                     // for optional
+#include <string>                       // for basic_string, string
 
 namespace ldtk {
     struct EntityDef;

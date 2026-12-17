@@ -14,13 +14,10 @@
 // You should have received a copy of the GNU Lesser General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-#include <ldtk_parser/layer.h>
+#include "ldtk_parser/layer.h"
 
-#include "ldtk_parser/project.h"
-#include "ldtk_parser/defs/layer_def.h"
-#include "ldtk_parser/types.h"
-#include "parse_types.h"
-// #include "ldtk_parser/types.h"
+#include "ldtk_parser/defs/layer_def.h" // for LayerDef
+
 
 
 namespace ldtk {

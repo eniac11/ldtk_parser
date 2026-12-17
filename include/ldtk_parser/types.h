@@ -15,9 +15,15 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
-#include <glm/vec4.hpp>
-#include <stdexcept>
-#include <uuid.h>
+#include <glm/vec4.hpp>              // for ivec4
+#include <glm/vector_relational.hpp> // for all, equal, greaterThan, lessThan
+
+#include <uuid.h>                    // for uuid
+
+#include <cstdint>                   // for uint32_t
+#include <compare>                   // for strong_ordering
+#include <stdexcept>                 // for runtime_error
+#include <string>                    // for string
 
 namespace ldtk {
     class ldtk_decode_exception : public std::runtime_error {

@@ -13,6 +13,7 @@
 #include <print>
 #include <cstring>
 #include <bit>
+#include <charconv>
 
 #include "sha1.h"
 

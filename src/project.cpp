@@ -16,10 +16,17 @@
 
 #include "ldtk_parser/project.h"
 
-#include "ldtk_parser/world.h"
-#include "ldtk_parser/defs/entity_def.h"
-#include "ldtk_parser/defs/layer_def.h"
-#include "ldtk_parser/level.h"
+#include "ldtk_parser/entity.h"        // for EntityInstance
+#include "ldtk_parser/world.h"         // for World
+#include "ldtk_parser/level.h"         // for Level
+#include "ldtk_parser/layer.h"         // for LayerInstance
+#include "ldtk_parser/defs/enum_def.h" // for EnumDef, EnumValue
+#include "ldtk_parser/types.h"         // for EntityRef
+
+#include <uuid.h>                      // for uuid
+
+#include <map>                         // for map, operator==
+
 
 namespace ldtk {
     World const& Project::get_world(uuid const& w_iid) const {
