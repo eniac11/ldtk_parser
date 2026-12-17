@@ -336,6 +336,12 @@ namespace ldtk {
         return level;
     }
 
+    void resolve_level_pointer_for_layers(Level* level) {
+        for (auto& layer : level->layers | std::views::values) {
+            layer.level = level;
+        }
+    }
+
 
     World parse_world(Project& project, Json::Value const& json, ReaderOptions const& options) {
         auto siid = json["iid"].asString();
@@ -356,7 +362,21 @@ namespace ldtk {
         };
         for (auto const& jlevel : json["levels"]) {
             auto level = parse_level(project, jlevel, options);
-            world.levels[level->iid] = std::move(level);
+            // Validate layers' level uid is the same as the levels.
+            for (auto const& layer : level.layers | std::views::values) {
+                if (layer.level_uid != level.uid) {
+                    throw ldtk_validation_exception(std::format(
+                        "While validating level: {} got layer: {} layer level uid: {} which does not match level's uid: {}",
+                        level.iid, layer.iid, layer.level_uid, level.uid));
+                }
+            }
+            world.levels[level.iid] = std::move(level);
+
+            // Fill in level pointers for its layers
+            if (!options.resolve_pointers) {
+                auto* lvl = &world.levels.at(level.iid);
+                resolve_level_pointer_for_layers(lvl);
+            }
         }
         return world;
     }
