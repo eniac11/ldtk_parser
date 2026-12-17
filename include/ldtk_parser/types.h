@@ -26,16 +26,38 @@
 #include <string>                    // for string
 
 namespace ldtk {
-    class ldtk_decode_exception : public std::runtime_error {
+
+    class ldtk_exception : public std::runtime_error {
         public:
-            explicit ldtk_decode_exception(const std::string& __arg)
+            explicit ldtk_exception(const std::string& __arg)
                 : runtime_error(__arg) {
             }
 
-            explicit ldtk_decode_exception(const char* string)
+            explicit ldtk_exception(const char* string)
                 : runtime_error(string) {
             }
+    };
 
+    class ldtk_decode_exception : public ldtk_exception {
+        public:
+            explicit ldtk_decode_exception(const std::string& __arg)
+                : ldtk_exception(__arg) {
+            }
+
+            explicit ldtk_decode_exception(const char* string)
+                : ldtk_exception(string) {
+            }
+    };
+
+    class ldtk_validation_exception : public ldtk_exception {
+        public:
+            explicit ldtk_validation_exception(const std::string& __arg)
+                : ldtk_exception(__arg) {
+            }
+
+            explicit ldtk_validation_exception(const char* string)
+                : ldtk_exception(string) {
+            }
     };
 
     using Rect = glm::ivec4;
