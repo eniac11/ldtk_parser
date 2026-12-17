@@ -1,6 +1,7 @@
 #include <filesystem>
 #include <gtest/gtest.h>
 #include <ldtk_parser/reader.h>
+#include <ldtk_parser/project.h>
 #include <fstream>
 #include <jsoncpp/json/reader.h>
 
