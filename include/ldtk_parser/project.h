@@ -38,6 +38,7 @@ namespace ldtk {
         std::unordered_map<uint32_t, LayerDef> layer_defs;
 
         [[nodiscard]] World const& get_world(uuid const& w_iid) const;
+        World& get_world(uuid const& w_iid);
 
         const EnumValue* get_enum_value(std::string const& enum_type, std::string const& enum_id) const;
         const EnumValue* get_enum_value(uint32_t enum_uid, std::string const& enum_id) const;
@@ -45,8 +46,5 @@ namespace ldtk {
         const EnumDef* get_enum(uint32_t enum_uid) const;
 
         EntityInstance const& get_entity_instance(EntityRef const& ref) const;
-
-
-        World& get_world(uuid const& w_iid);
     };
 }

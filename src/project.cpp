@@ -33,6 +33,10 @@ namespace ldtk {
         return worlds.at(w_iid);
     }
 
+    World& Project::get_world(uuid const& w_iid) {
+        return worlds.at(w_iid);
+    }
+
     const EnumValue* Project::get_enum_value(std::string const& enum_type, std::string const& enum_id) const {
         for (auto const& edef : enum_defs) {
             if (edef.second.name == enum_type) {
@@ -86,7 +90,4 @@ namespace ldtk {
         return worlds.at(ref.world_iid).get_level(ref.level_iid).layers.at(ref.layer_iid).entities.at(ref.entity_iid);
     }
 
-    World& Project::get_world(uuid const& w_iid) {
-        return worlds.at(w_iid);
-    }
 }
