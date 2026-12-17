@@ -35,10 +35,9 @@ namespace ldtk {
         glm::ivec2 grid;
         WorldLayout layout;
 
-        std::unordered_map<uuid, std::unique_ptr<Level>> levels;
+        std::unordered_map<uuid, Level> levels;
 
         [[nodiscard]] Level const& get_level(uuid const& l_iid) const;
-
         Level& get_level(uuid const& l_iid);
 
     };

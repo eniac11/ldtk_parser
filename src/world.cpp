@@ -23,10 +23,10 @@
 
 namespace ldtk {
     Level const& World::get_level(uuid const& l_iid) const {
-        return *levels.at(l_iid);
+        return levels.at(l_iid);
     }
 
     Level& World::get_level(uuid const& l_iid) {
-        return *levels.at(l_iid);
+        return levels.at(l_iid);
     }
 }
