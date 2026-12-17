@@ -44,6 +44,14 @@ namespace ldtk {
     struct TileRect {
         uint32_t tilesetUid;
         Rect rect;
+
+        auto operator<=>(const TileRect& other) const {
+            if (auto cmp = this->tilesetUid <=> other.tilesetUid; cmp > 0) return cmp;
+            if (glm::all(glm::lessThan(rect, other.rect))) return std::strong_ordering::less;
+            if (glm::all(glm::equal(rect, other.rect))) return std::strong_ordering::equal;
+            return glm::all(glm::greaterThan(rect, other.rect)) ? std::strong_ordering::greater : std::strong_ordering::equal;
+        };
+        bool operator==(TileRect const&) const = default;
     };
 
     enum struct RenderMode {

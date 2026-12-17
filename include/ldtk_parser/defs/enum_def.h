@@ -33,6 +33,16 @@ namespace ldtk {
 
         uint32_t enum_type_uid;
         EnumDef* enum_type_def;
+
+        auto operator<=>(EnumValue const& other) const {
+
+            if (auto cmp = this->id <=> other.id; cmp > 0) return cmp;
+            if (auto cmp = this->tile_rect <=> other.tile_rect; cmp > 0) return cmp;
+            if (auto cmp = this->colour <=> other.colour; cmp > 0) return cmp;
+            return this->enum_type_uid <=> other.enum_type_uid;
+
+        }
+        bool operator==(EnumValue const& other) const = default;
     };
 
     struct EnumInstance {
