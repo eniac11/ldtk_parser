@@ -273,9 +273,6 @@ namespace ldtk {
             }
         }
         uint32_t level_uid = json["levelId"].asUInt();
-        if (!options.resolve_pointers) {
-            level = nullptr;
-        }
         LayerDef* layer_def = nullptr;
         if (options.resolve_pointers) {
             layer_def = &project.layer_defs[layerdef_uid];
@@ -291,7 +288,8 @@ namespace ldtk {
             .computed_opacity = computed_opacity,
             .computed_pixel_offset = computed_pixel_offset,
             .level_uid = level_uid,
-            .level = level,
+            // Do not fill in level here as it would be pointer to temporary.
+            // .level = level,
             .layerdef_uid = layerdef_uid,
             .layerDef = layer_def,
             .tilesetdef_uid = tileset_uid,
@@ -319,21 +317,21 @@ namespace ldtk {
         return instance;
     }
 
-    std::unique_ptr<Level> parse_level(Project& project, Json::Value const& json, ReaderOptions const& options) {
+    Level parse_level(Project& project, Json::Value const& json, ReaderOptions const& options) {
         auto const name = json["identifier"].asString();
         auto const siid = json["iid"].asString();
         uuid const liid = uuid_string_to_uuid(siid);
         int const depth = json["worldDepth"].asInt();
         uint32_t const uid = json["uid"].asUInt();
-        auto level = std::unique_ptr<Level>(new Level{
+        auto level = Level{
             .iid = liid,
             .uid = uid,
             .name = name,
             .depth = depth,
-        });
+        };
         for (auto const& jlayerInstance : json["layerInstances"]) {
-            LayerInstance layerInstance = parse_layer_instance(project, level.get(), jlayerInstance, options);
-            level->layers[layerInstance.iid] = layerInstance;
+            LayerInstance layerInstance = parse_layer_instance(project, jlayerInstance, options);
+            level.layers.emplace(layerInstance.iid, layerInstance);
         }
         return level;
     }
