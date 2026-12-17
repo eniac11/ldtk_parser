@@ -24,8 +24,7 @@
 #include <optional>                  // for optional, nullopt, nullopt_t
 #include <vector>                    // for vector
 
-using namespace ldtk;
-
+namespace ldtk {
 std::vector<Tile> parse_layer_tiles(Json::Value const& json, bool autolayer=false) {
     std::vector<Tile> tiles;
     for (auto const& jtile : json) {
@@ -45,4 +44,5 @@ std::vector<Tile> parse_layer_tiles(Json::Value const& json, bool autolayer=fals
         tiles.emplace_back(px, src, tileid, f, coordid, ruleid, alpha);
     }
     return tiles;
+    }
 }

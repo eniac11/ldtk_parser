@@ -63,11 +63,11 @@ namespace ldtk {
             }
         };
     }
+}
 
-    #include "reader.fields.cpp"
+#include "reader.fields.cpp"
 
-
-
+namespace ldtk {
     LayerDef parse_layer_def(Project& project, Json::Value const& json, ReaderOptions const& options) {
         LayerType type;
         if (!parse_layerdef_type(json["__type"].asString(), &type)) {
@@ -237,10 +237,12 @@ namespace ldtk {
 
         return instance;
     }
+}
 
-    #include "reader.layer.cpp"
+#include "reader.layer.cpp"
 
-    LayerInstance parse_layer_instance(Project& project, Level* level, Json::Value const& json,
+namespace ldtk {
+    LayerInstance parse_layer_instance(Project& project, Json::Value const& json,
                                        ReaderOptions const& options) {
         auto const name = json["__identifier"].asString();
         LayerType layer_type;

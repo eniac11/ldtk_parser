@@ -38,7 +38,7 @@
 #include <string>                          // for basic_string, string, stoull
 #include <type_traits>                     // for is_same_v
 
-using namespace ldtk;
+namespace ldtk {
 
 uuid get_uuid_from_json_kv(std::string const& key, Json::Value const& json) {
     auto siid = json[key].asString();
@@ -345,4 +345,5 @@ beman::indirect::polymorphic<IFieldInstance> parse_field_instance(Project& proje
             break;
     }
     return beman::indirect::polymorphic<IFieldInstance>(IFieldInstance(memo_def));
+    }
 }
