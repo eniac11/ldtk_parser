@@ -384,7 +384,7 @@ namespace ldtk {
     void resolve_field_entity_refs(Project& project) {
         for (auto& world : project.worlds) {
             for (auto& level : world.second.levels) {
-                for (auto& layer : level.second->layers) {
+                for (auto& layer : level.second.layers) {
                     if (layer.second.type == LayerType::Entities) {
                         for (auto& e : layer.second.entities) {
                             for (auto& field : e.second.fields) {
