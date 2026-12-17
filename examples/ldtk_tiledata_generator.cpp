@@ -83,7 +83,7 @@ int main(int argc, char* argv[]) {
 
             std::println( "\t\t  Level: {::x}",  iid);
             std::cout << "\t\t  Layers: " << std::endl;
-            for (auto const& [iid, layer] : level->layers) {
+            for (auto const& [iid, layer] : level.layers) {
                 std::cout << "\t\t\t- Layer: " << std::quoted(layer.name) << std::endl;
                 std::println( "\t\t\t  IID: {::x}",  iid);
                 // std::cout << "\t\t\t  IID: " << iid << std::endl;
